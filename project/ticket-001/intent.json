@@ -1,0 +1,96 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-001",
+  "summary": "Install Bielik and live Polish speech on Jetson Orin",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P2",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "VERSION",
+    "docs/**",
+    "project/ticket-001/**"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "c8545eeb68b729ad69e56a5bd3779c65a92910eb",
+    "targetBranch": "main",
+    "outcome": "One-command Jetson installer and Polish quickstart at get.oqllm.com",
+    "nonGoals": [
+      "Flashing the OS or changing another repository"
+    ],
+    "complexity": "L",
+    "estimatedMinutes": 90,
+    "budgets": {
+      "maxImplementationFiles": 15,
+      "maxAffectedComponents": 4,
+      "maxPublicInterfaceChanges": 3,
+      "maxRuntimeDependencies": 3
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Serve a static distribution with a pinned native runner, a loopback SubLLM API and WebSocket ASR.",
+      "components": [
+        {
+          "name": "jetson-distribution",
+          "paths": [
+            "VERSION",
+            "docs/**"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [
+        "Installer, chat HTTP, ASR WebSocket"
+      ],
+      "dataChanges": [],
+      "ui": {
+        "impact": "multi-state",
+        "states": [
+          "success",
+          "error"
+        ],
+        "evidence": [
+          "Browser and HTTP checks of the installation page"
+        ]
+      },
+      "rollback": "Stop the three dedicated services and restore the previous static deployment."
+    },
+    "runtimeDependencies": [
+      "Ollama",
+      "SubLLM",
+      "sherpa-onnx"
+    ],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --base c8545eeb68b729ad69e56a5bd3779c65a92910eb"
+        ],
+        "evidence": "Shell validation and platform refusal"
+      },
+      {
+        "criterion": "AC-02",
+        "commands": [
+          "./project/governance-check.sh --base c8545eeb68b729ad69e56a5bd3779c65a92910eb"
+        ],
+        "evidence": "Local speech and chat transport checks"
+      },
+      {
+        "criterion": "AC-03",
+        "commands": [
+          "./project/governance-check.sh --base c8545eeb68b729ad69e56a5bd3779c65a92910eb"
+        ],
+        "evidence": "Repository governance and independent publication"
+      }
+    ]
+  }
+}
